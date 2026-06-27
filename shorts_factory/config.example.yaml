@@ -1,0 +1,64 @@
+# shorts_factory 設定例。`python -m shorts_factory.pipeline --config <これ>` で使用。
+# 値はすべて任意。未指定はリサーチ準拠のデフォルト(config.py)が使われる。
+
+project:
+  name: surreal-shorts
+  niche: surreal nature
+  language: ja
+
+video:
+  width: 1080          # 9:16 縦型
+  height: 1920
+  fps: 30
+  duration_sec: 10     # リサーチ: 8〜15秒の短尺が高維持率
+  loopable: true       # シームレスループで replay を稼ぐ(ブーメラン)
+  fade_sec: 0.5
+
+hook:
+  enabled: false       # 言葉なしが基本。冒頭テキストを入れたいときだけ true
+  text: ""
+  font_size: 72
+  color: white
+
+audio:
+  bgm_path: ""         # 空 → 著作権フリーの環境音を自動生成(収益のRPM最大化)
+  volume: 0.9
+  fade_sec: 1.0
+  generated_chord_hz: [220.0, 277.18, 329.63, 440.0]  # 自動生成パッドの和音
+
+generator:
+  type: procedural     # procedural(無料) | kenburns(手持ち写真) | ai(要APIキー/課金)
+  procedural:
+    style: aurora      # aurora | nebula | fractal | ocean
+    seed: 0            # 0=ランダム(毎回固有 → reused content 回避)
+  kenburns:
+    images_dir: shorts_factory/assets/images
+    per_image_sec: 4.0
+    zoom: 1.15
+  ai:
+    provider: replicate            # replicate | fal
+    model: ""                      # 例: minimax/video-01, kwaivgi/kling-v1.6-standard
+    prompt: >-
+      ethereal surreal floating islands, bioluminescent waterfalls,
+      dreamy pastel sky, slow cinematic camera, ultra detailed, 9:16 vertical
+    api_key_env: REPLICATE_API_TOKEN
+
+metadata:
+  title_template: "{theme} 🌌 #shorts"
+  description_template: |
+    癒しの非現実映像。音量ONでどうぞ 🎧
+    Relaxing surreal loop. Best with sound on.
+
+    {hashtags}
+  hashtags: ["#shorts", "#satisfying", "#relax", "#asmr", "#surreal", "#nature"]
+
+publish:
+  youtube:
+    enabled: false               # true で生成後に自動アップロード
+    privacy: public              # public | unlisted | private
+    category_id: "24"            # 24 = Entertainment
+    client_secret_file: client_secret.json
+    token_file: youtube_token.json
+
+output:
+  dir: output

@@ -1,0 +1,17 @@
+# shorts_factory の依存。コア生成は ffmpeg(システム) のみで動く。
+# 以下は機能ごとに必要になったものだけ入れればよい。
+
+# --- コア（設定YAMLを使う場合）---
+PyYAML>=6.0
+
+# --- AI動画生成(generator.type=ai) を使う場合 ---
+requests>=2.31
+
+# --- YouTube 自動投稿(publish.youtube.enabled=true) を使う場合 ---
+google-api-python-client>=2.100
+google-auth-oauthlib>=1.2
+google-auth-httplib2>=0.2
+
+# 注意: ffmpeg はシステムにインストールが必要（pip 不可）。
+#   macOS:  brew install ffmpeg
+#   Ubuntu: sudo apt-get install -y ffmpeg
