@@ -1,0 +1,6 @@
+output/
+*.mp4
+# OAuth/AI の機密情報はコミットしない
+client_secret.json
+youtube_token.json
+.env
